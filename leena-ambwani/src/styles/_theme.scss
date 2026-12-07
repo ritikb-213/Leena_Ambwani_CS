@@ -1,5 +1,5 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+@use "variables" as *;
+@use "mixins" as *;
 
 // =====================================================================
 // Theme Variation — Dark mode built strictly from the brand palette
@@ -26,11 +26,12 @@ body,
 .ag-paper,
 .ag-manifesto,
 .ribbons {
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
-html[data-theme='dark'] {
-
+html[data-theme="dark"] {
   // ---------- Global surfaces & typography ----------
   body,
   .ag-section,
@@ -58,7 +59,7 @@ html[data-theme='dark'] {
   .ag-reel-wrap,
   .ag-process-wrap,
   .cta-band-wrap,
-  .section--ice+.cta-band-wrap,
+  .section--ice + .cta-band-wrap,
   .site-footer,
   .ag-voice {
     background-color: $dark-deep;
@@ -67,7 +68,9 @@ html[data-theme='dark'] {
   .theme-dock {
     background: rgba($dark-card, 0.92);
     border-color: rgba(#c2d1f0, 0.32);
-    box-shadow: 0 20px 44px -16px rgba(#000, 0.72), 0 0 0 1px rgba(#6f8fe0, 0.16);
+    box-shadow:
+      0 20px 44px -16px rgba(#000, 0.72),
+      0 0 0 1px rgba(#6f8fe0, 0.16);
   }
 
   .theme-dock__btn {
@@ -326,7 +329,7 @@ html[data-theme='dark'] {
     }
   }
 
-  .ag-tool__info>div>span,
+  .ag-tool__info > div > span,
   .ag-tool__metric span {
     color: $dark-muted;
   }
@@ -378,10 +381,16 @@ html[data-theme='dark'] {
   .ag-serve {
     &__spotlight {
       background:
-        radial-gradient(85% 90% at 100% 0%, rgba(#2554d4, 0.28), transparent 65%),
+        radial-gradient(
+          85% 90% at 100% 0%,
+          rgba(#2554d4, 0.28),
+          transparent 65%
+        ),
         linear-gradient(155deg, $dark-card 0%, $dark-deep 100%);
       border-color: rgba(#c2d1f0, 0.24);
-      box-shadow: 0 28px 58px -32px rgba(#000, 0.8), inset 0 1px 0 rgba(#c2d1f0, 0.12);
+      box-shadow:
+        0 28px 58px -32px rgba(#000, 0.8),
+        inset 0 1px 0 rgba(#c2d1f0, 0.12);
     }
 
     &__stage-icon {
@@ -522,7 +531,7 @@ html[data-theme='dark'] {
 
   // ---------- Cards, services, detail & blog ----------
   .ag-search {
-    >svg {
+    > svg {
       color: $dark-muted;
     }
 
@@ -564,7 +573,11 @@ html[data-theme='dark'] {
 
     &__panel {
       background:
-        radial-gradient(90% 100% at 0% 0%, rgba(#6f8fe0, 0.18), transparent 70%),
+        radial-gradient(
+          90% 100% at 0% 0%,
+          rgba(#6f8fe0, 0.18),
+          transparent 70%
+        ),
         linear-gradient(150deg, $dark-paper, $dark-base);
       border-color: rgba(#c2d1f0, 0.24);
       box-shadow:
@@ -707,7 +720,6 @@ html[data-theme='dark'] {
         color: $white;
       }
     }
-
   }
 
   .ag-scope {
@@ -831,7 +843,7 @@ html[data-theme='dark'] {
       color: $dark-accent;
     }
 
-    >p:first-of-type::first-letter {
+    > p:first-of-type::first-letter {
       background: $key-dark;
       -webkit-background-clip: text;
       background-clip: text;
@@ -884,7 +896,7 @@ html[data-theme='dark'] {
     border-color: rgba(#fb923c, 0.4);
     color: #ffe2c2;
 
-    >svg {
+    > svg {
       color: #fb923c;
     }
   }
@@ -923,7 +935,10 @@ html[data-theme='dark'] {
     }
 
     &__ring {
-      background: conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(#c2d1f0, 0.16) 0);
+      background: conic-gradient(
+        var(--accent) calc(var(--p) * 360deg),
+        rgba(#c2d1f0, 0.16) 0
+      );
 
       span {
         background: $dark-card;
@@ -1016,7 +1031,7 @@ html[data-theme='dark'] {
     background: $dark-elev;
     border: 1px solid $dark-line;
 
-    >svg {
+    > svg {
       background: #2554d4;
     }
 
@@ -1044,7 +1059,6 @@ html[data-theme='dark'] {
 
   // ---------- Contact, forms & maps ----------
   .field {
-
     input,
     textarea,
     select {
@@ -1072,10 +1086,10 @@ html[data-theme='dark'] {
       }
     }
 
-    input:focus+label,
-    textarea:focus+label,
+    input:focus + label,
+    textarea:focus + label,
     &.is-filled label,
-    input:not(:placeholder-shown)+label {
+    input:not(:placeholder-shown) + label {
       color: #adc4ff;
     }
 
@@ -1099,9 +1113,8 @@ html[data-theme='dark'] {
   }
 
   .ag-lines {
-
     dl,
-    dl>div {
+    dl > div {
       border-color: $dark-line;
     }
 
@@ -1170,7 +1183,12 @@ html[data-theme='dark'] {
     --btn-glow: #{rgba(#9bb7ff, 0.28)};
     color: var(--btn-fg);
     border-color: rgba(#9bb7ff, 0.45);
-    background-image: linear-gradient(95deg, #102a74 0%, #173a9c 45%, #2554d4 100%);
+    background-image: linear-gradient(
+      95deg,
+      #102a74 0%,
+      #173a9c 45%,
+      #2554d4 100%
+    );
     box-shadow: none;
     text-shadow: 0 1px 2px rgba(#04091a, 0.45);
 
@@ -1200,7 +1218,13 @@ html[data-theme='dark'] {
     --btn-glow: #{rgba(#6d8edb, 0.26)};
     color: var(--btn-fg);
     border-color: rgba($white, 0.9);
-    background-image: linear-gradient(95deg, $white 0%, $white 45%, #e8effc 80%, #dbe6fa 100%);
+    background-image: linear-gradient(
+      95deg,
+      $white 0%,
+      $white 45%,
+      #e8effc 80%,
+      #dbe6fa 100%
+    );
     box-shadow: none;
     text-shadow: none;
 
@@ -1229,7 +1253,12 @@ html[data-theme='dark'] {
     --btn-glow: #{rgba(#8aa8f5, 0.35)};
     color: var(--btn-fg);
     border-color: rgba(#d4dff7, 0.62);
-    background-image: linear-gradient(95deg, rgba(#162355, 0.78) 0%, rgba(#1d3073, 0.82) 48%, #2554d4 100%);
+    background-image: linear-gradient(
+      95deg,
+      rgba(#162355, 0.78) 0%,
+      rgba(#1d3073, 0.82) 48%,
+      #2554d4 100%
+    );
     box-shadow: none;
 
     &:hover {
@@ -1246,7 +1275,13 @@ html[data-theme='dark'] {
     --btn-glow: #{rgba(#9bb7ff, 0.3)};
     color: var(--btn-fg);
     border-color: rgba(#9bb7ff, 0.62);
-    background-image: linear-gradient(95deg, #163794 0%, #2554d4 48%, rgba(#162355, 0.55) 52%, rgba(#162355, 0.55) 100%);
+    background-image: linear-gradient(
+      95deg,
+      #163794 0%,
+      #2554d4 48%,
+      rgba(#162355, 0.55) 52%,
+      rgba(#162355, 0.55) 100%
+    );
     box-shadow: none;
 
     &:hover {
@@ -1263,7 +1298,13 @@ html[data-theme='dark'] {
     --btn-glow: #{rgba($white, 0.24)};
     color: $white;
     border: 1px solid rgba(#9bb7ff, 0.48);
-    background-image: linear-gradient(95deg, #102a74 0%, #193fa8 42%, #2959d9 78%, #193fa8 100%);
+    background-image: linear-gradient(
+      95deg,
+      #102a74 0%,
+      #193fa8 42%,
+      #2959d9 78%,
+      #193fa8 100%
+    );
     box-shadow: none;
     text-shadow: 0 1px 2px rgba(#04091a, 0.45);
 
@@ -1337,7 +1378,9 @@ html[data-theme='dark'] {
     &:hover:not(.is-active) {
       background: #23357a;
       border-color: #7ea3ff;
-      box-shadow: 0 0 0 3px rgba(#6f98ff, 0.2), 0 0 20px -8px rgba(#6f98ff, 0.75);
+      box-shadow:
+        0 0 0 3px rgba(#6f98ff, 0.2),
+        0 0 20px -8px rgba(#6f98ff, 0.75);
     }
 
     &.is-active {
@@ -1375,7 +1418,6 @@ html[data-theme='dark'] {
   }
 
   .ag-share {
-
     a,
     button {
       background: $dark-elev;

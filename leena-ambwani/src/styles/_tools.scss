@@ -1,15 +1,24 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+@use "variables" as *;
+@use "mixins" as *;
 
 $red: #c2410c;
 $amber: #b45309;
 $green: #15803d;
 
-.container--narrow { max-width: 920px; }
+.container--narrow {
+  max-width: 920px;
+}
 
-.filter-bar--left { justify-content: flex-start; margin-bottom: 0; }
+.filter-bar--left {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
 
-.tools-teaser__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.tools-teaser__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 // ---------- Compliance calendar ----------
 .tracker {
@@ -39,7 +48,7 @@ $green: #15803d;
     border-radius: 50%;
     background: #16a34a;
     &::after {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       border-radius: 50%;
@@ -57,8 +66,17 @@ $green: #15803d;
     border: 1px solid #fed7aa;
     color: #7c2d12;
     font-size: 0.92rem;
-    > svg { color: $red; margin-top: 4px; flex: none; }
-    ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+    > svg {
+      color: $red;
+      margin-top: 4px;
+      flex: none;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 1.1em;
+      display: grid;
+      gap: 4px;
+    }
   }
   &__list {
     list-style: none;
@@ -66,7 +84,9 @@ $green: #15803d;
     padding: 0;
     display: grid;
     gap: 14px;
-    @include up($bp-lg) { grid-template-columns: 1fr 1fr; }
+    @include up($bp-lg) {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   &__note {
     display: flex;
@@ -74,12 +94,20 @@ $green: #15803d;
     margin: 22px 0 0;
     font-size: 0.82rem;
     color: $muted;
-    svg { margin-top: 4px; color: $blue; flex: none; }
+    svg {
+      margin-top: 4px;
+      color: $blue;
+      flex: none;
+    }
   }
 }
 
 @keyframes live-ping {
-  75%, 100% { transform: scale(2.6); opacity: 0; }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .deadline {
@@ -92,9 +120,11 @@ $green: #15803d;
   align-items: center;
   padding: 18px;
   overflow: hidden;
-  @include up($bp-sm) { grid-template-columns: auto 1fr auto; }
+  @include up($bp-sm) {
+    grid-template-columns: auto 1fr auto;
+  }
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     top: 0;
@@ -102,9 +132,15 @@ $green: #15803d;
     width: 4px;
     background: var(--accent);
   }
-  &--urgent { --accent: #{$red}; }
-  &--soon { --accent: #{$amber}; }
-  &:hover { @include card-hover; }
+  &--urgent {
+    --accent: #{$red};
+  }
+  &--soon {
+    --accent: #{$amber};
+  }
+  &:hover {
+    @include card-hover;
+  }
 
   &__date {
     width: 64px;
@@ -114,11 +150,30 @@ $green: #15803d;
     color: $white;
     text-align: center;
     line-height: 1.1;
-    strong { display: block; font-family: $font-heading; font-size: 1.6rem; }
-    span { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-    small { display: block; font-size: 0.68rem; opacity: 0.7; }
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: 1.6rem;
+    }
+    span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    small {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.7;
+    }
   }
-  &__top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
   &__form {
     padding: 3px 10px;
     border-radius: 999px;
@@ -136,8 +191,17 @@ $green: #15803d;
     font-size: 0.74rem;
     font-weight: 600;
   }
-  h4 { margin: 0 0 4px; font-family: $font-body; font-size: 0.95rem; line-height: 1.4; color: $ink; }
-  &__period { font-size: 0.8rem; color: $muted; }
+  h4 {
+    margin: 0 0 4px;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: $ink;
+  }
+  &__period {
+    font-size: 0.8rem;
+    color: $muted;
+  }
 
   &__count {
     grid-column: 1 / -1;
@@ -155,7 +219,12 @@ $green: #15803d;
       border-left: 1px dashed $line;
       text-align: center;
     }
-    small { display: block; font-size: 0.75rem; color: $muted; font-weight: 600; }
+    small {
+      display: block;
+      font-size: 0.75rem;
+      color: $muted;
+      font-weight: 600;
+    }
   }
   &__ring {
     --p: 0.5;
@@ -190,13 +259,20 @@ $green: #15803d;
   }
 }
 
-.tracker--compact .tracker__list { @include up($bp-lg) { grid-template-columns: 1fr 1fr; } }
+.tracker--compact .tracker__list {
+  @include up($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
 // ---------- Late fee calculator ----------
 .calc {
   display: grid;
   gap: 24px;
-  @include up($bp-lg) { grid-template-columns: 1.3fr 1fr; align-items: stretch; }
+  @include up($bp-lg) {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: stretch;
+  }
 
   &__inputs {
     @include card;
@@ -204,7 +280,9 @@ $green: #15803d;
     display: grid;
     gap: 14px;
     align-content: start;
-    @include up($bp-md) { padding: 36px; }
+    @include up($bp-md) {
+      padding: 36px;
+    }
   }
   &__label {
     font-size: 0.78rem;
@@ -212,7 +290,9 @@ $green: #15803d;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: $navy;
-    &--light { color: #aabdee; }
+    &--light {
+      color: #aabdee;
+    }
   }
   &__forms {
     display: grid;
@@ -223,9 +303,18 @@ $green: #15803d;
   &__dates {
     display: grid;
     gap: 12px;
-    @include up($bp-sm) { grid-template-columns: 1fr 1fr; }
-    label { display: grid; gap: 6px; }
-    small { font-size: 0.82rem; color: $muted; font-weight: 600; }
+    @include up($bp-sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+    }
+    small {
+      font-size: 0.82rem;
+      color: $muted;
+      font-weight: 600;
+    }
     input {
       padding: 13px 14px;
       border: 1.5px solid $line;
@@ -233,10 +322,19 @@ $green: #15803d;
       background: $ice;
       font: 600 0.95rem $font-body;
       color: $ink;
-      &:focus { outline: 0; border-color: $blue; background: $white; box-shadow: 0 0 0 4px rgba($blue, 0.1); }
+      &:focus {
+        outline: 0;
+        border-color: $blue;
+        background: $white;
+        box-shadow: 0 0 0 4px rgba($blue, 0.1);
+      }
     }
   }
-  &__rule { margin: 4px 0 0; font-size: 0.88rem; color: $text; }
+  &__rule {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: $text;
+  }
 
   &__result {
     position: relative;
@@ -250,9 +348,17 @@ $green: #15803d;
     background: linear-gradient(150deg, $navy-900, $navy 60%, $navy-600);
     color: rgba($white, 0.85);
     box-shadow: $shadow-lg;
-    @include up($bp-md) { padding: 40px; }
+    @include up($bp-md) {
+      padding: 40px;
+    }
   }
-  &__bg { position: absolute; right: -20px; bottom: -24px; font-size: 9rem; color: rgba($white, 0.05); }
+  &__bg {
+    position: absolute;
+    right: -20px;
+    bottom: -24px;
+    font-size: 9rem;
+    color: rgba($white, 0.05);
+  }
   &__amount {
     font-family: $font-heading;
     font-size: clamp(2.6rem, 6vw, 3.6rem);
@@ -266,19 +372,35 @@ $green: #15803d;
     gap: 8px;
     font-size: 0.92rem;
     font-weight: 600;
-    .is-late & { color: #fdba74; }
-    .is-ok & { color: #86efac; }
+    .is-late & {
+      color: #fdba74;
+    }
+    .is-ok & {
+      color: #86efac;
+    }
   }
-  &__disclaimer { position: relative; font-size: 0.76rem; color: rgba($white, 0.55); line-height: 1.5; }
+  &__disclaimer {
+    position: relative;
+    font-size: 0.76rem;
+    color: rgba($white, 0.55);
+    line-height: 1.5;
+  }
 }
 
 // ---------- Booking wizard ----------
 .booking {
   @include card;
   padding: 26px 22px;
-  @include up($bp-md) { padding: 40px; }
+  @include up($bp-md) {
+    padding: 40px;
+  }
   scroll-margin-top: 96px;
-  .contact-form-wrap & { padding: 0; border: 0; box-shadow: none; background: none; }
+  .contact-form-wrap & {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
 
   &__steps {
     position: relative;
@@ -288,7 +410,7 @@ $green: #15803d;
     margin: 0 0 30px;
     padding: 0;
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       left: 18px;
       right: 18px;
@@ -306,8 +428,12 @@ $green: #15803d;
       font-weight: 600;
       color: $muted;
       text-align: center;
-      &:first-child { justify-items: start; }
-      &:last-child { justify-items: end; }
+      &:first-child {
+        justify-items: start;
+      }
+      &:last-child {
+        justify-items: end;
+      }
       span {
         width: 36px;
         height: 36px;
@@ -320,8 +446,22 @@ $green: #15803d;
         font-weight: 700;
         transition: all 0.4s $ease;
       }
-      &.is-current { color: $navy; span { border-color: $navy; color: $navy; box-shadow: 0 0 0 5px rgba($blue, 0.12); } }
-      &.is-done { color: $navy; span { background: $navy; border-color: $navy; color: $white; } }
+      &.is-current {
+        color: $navy;
+        span {
+          border-color: $navy;
+          color: $navy;
+          box-shadow: 0 0 0 5px rgba($blue, 0.12);
+        }
+      }
+      &.is-done {
+        color: $navy;
+        span {
+          background: $navy;
+          border-color: $navy;
+          color: $white;
+        }
+      }
     }
   }
   &__bar {
@@ -334,10 +474,32 @@ $green: #15803d;
     transform-origin: 0 50%;
   }
 
-  &__stage { min-height: 300px; }
-  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; }
-  legend { font-family: $font-heading; font-size: 1.25rem; color: $ink; margin-bottom: 16px; padding: 0; }
-  &__sub { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $navy; margin-top: 6px; }
+  &__stage {
+    min-height: 300px;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+  }
+  legend {
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    color: $ink;
+    margin-bottom: 16px;
+    padding: 0;
+  }
+  &__sub {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $navy;
+    margin-top: 6px;
+  }
 
   &__topics {
     display: grid;
@@ -347,7 +509,9 @@ $green: #15803d;
   &__modes {
     display: grid;
     gap: 10px;
-    @include up($bp-sm) { grid-template-columns: repeat(3, 1fr); }
+    @include up($bp-sm) {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
   &__days {
     display: flex;
@@ -368,10 +532,25 @@ $green: #15803d;
     padding: 14px 16px;
     border-radius: 12px;
     background: $sky;
-    > svg { @include icon-badge(42px); background: $navy; color: $white; }
-    div { flex: 1; display: grid; gap: 2px; min-width: 0; }
-    strong { color: $ink; font-size: 0.92rem; }
-    span { font-size: 0.82rem; color: $text; }
+    > svg {
+      @include icon-badge(42px);
+      background: $navy;
+      color: $white;
+    }
+    div {
+      flex: 1;
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+    strong {
+      color: $ink;
+      font-size: 0.92rem;
+    }
+    span {
+      font-size: 0.82rem;
+      color: $text;
+    }
   }
   &__nav {
     display: flex;
@@ -385,8 +564,14 @@ $green: #15803d;
   &--done {
     text-align: center;
     padding: 48px 28px;
-    h3 { margin-bottom: 10px; }
-    p { max-width: 520px; margin: 0 auto 22px; color: $text; }
+    h3 {
+      margin-bottom: 10px;
+    }
+    p {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      color: $text;
+    }
   }
   &__tick {
     display: inline-grid;
@@ -401,7 +586,9 @@ $green: #15803d;
   }
 }
 
-.form-tabs { margin-bottom: 22px; }
+.form-tabs {
+  margin-bottom: 22px;
+}
 
 // ---------- How we work ----------
 .process {
@@ -415,14 +602,33 @@ $green: #15803d;
     top: 32px;
     bottom: 32px;
     width: 2px;
-    @include up($bp-lg) { left: 12.5%; right: 12.5%; top: 32px; bottom: auto; width: auto; height: 2px; }
+    @include up($bp-lg) {
+      left: 12.5%;
+      right: 12.5%;
+      top: 32px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
   }
   &__fill {
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, $blue-400, $navy);
-    &--x { display: none; transform-origin: 0 50%; @include up($bp-lg) { display: block; } }
-    &--y { transform-origin: 50% 0; background: linear-gradient($blue-400, $navy); @include up($bp-lg) { display: none; } }
+    &--x {
+      display: none;
+      transform-origin: 0 50%;
+      @include up($bp-lg) {
+        display: block;
+      }
+    }
+    &--y {
+      transform-origin: 50% 0;
+      background: linear-gradient($blue-400, $navy);
+      @include up($bp-lg) {
+        display: none;
+      }
+    }
   }
   &__list {
     position: relative;
@@ -431,15 +637,30 @@ $green: #15803d;
     padding: 0;
     display: grid;
     gap: 36px;
-    @include up($bp-lg) { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    @include up($bp-lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
   }
   &__step {
     position: relative;
     padding-left: 88px;
-    @include up($bp-lg) { padding-left: 0; text-align: center; }
-    h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    p { margin: 0; font-size: 0.93rem; }
-    &:hover .process__icon { background: $navy; color: $white; }
+    @include up($bp-lg) {
+      padding-left: 0;
+      text-align: center;
+    }
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+    &:hover .process__icon {
+      background: $navy;
+      color: $white;
+    }
   }
   &__icon {
     position: absolute;
@@ -455,8 +676,14 @@ $green: #15803d;
     box-shadow: $shadow;
     color: $navy;
     font-size: 1.4rem;
-    transition: background 0.4s $ease, color 0.4s $ease, transform 0.4s $ease;
-    @include up($bp-lg) { position: relative; margin: 0 auto 22px; }
+    transition:
+      background 0.4s $ease,
+      color 0.4s $ease,
+      transform 0.4s $ease;
+    @include up($bp-lg) {
+      position: relative;
+      margin: 0 auto 22px;
+    }
     b {
       position: absolute;
       top: -8px;

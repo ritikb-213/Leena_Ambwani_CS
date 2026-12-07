@@ -1,5 +1,5 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+@use "variables" as *;
+@use "mixins" as *;
 
 *,
 *::before,
@@ -23,20 +23,28 @@ html {
 // Sleek custom brand pointer cursor on desktop fine-pointer devices.
 @media (hover: hover) and (pointer: fine) {
   body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 19 11.5l-6.6 1.8L9.6 20 4 2.5Z' fill='%23102050' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.2' fill='%232959d9' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E") 4 3, auto;
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 19 11.5l-6.6 1.8L9.6 20 4 2.5Z' fill='%23102050' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.2' fill='%232959d9' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")
+        4 3,
+      auto;
   }
 
   a,
   button,
-  [role='button'],
-  [role='tab'],
+  [role="button"],
+  [role="tab"],
   select,
   summary,
   label[for] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 19 11.5l-6.6 1.8L9.6 20 4 2.5Z' fill='%231d48b8' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.6' fill='%239bb7ff' stroke='%23102050' stroke-width='1'/%3E%3C/svg%3E") 4 3, pointer;
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 19 11.5l-6.6 1.8L9.6 20 4 2.5Z' fill='%231d48b8' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.6' fill='%239bb7ff' stroke='%23102050' stroke-width='1'/%3E%3C/svg%3E")
+        4 3,
+      pointer;
   }
 
-  input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']),
+  input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not(
+      [type="radio"]
+    ),
   textarea,
   [contenteditable] {
     cursor: text;
@@ -104,39 +112,65 @@ h5 {
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
-h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
-h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+}
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+}
+h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+}
 
-p { margin: 0 0 1em; }
+p {
+  margin: 0 0 1em;
+}
 
 a {
   color: $blue;
   text-decoration: none;
   transition: color 0.25s $ease;
-  &:hover { color: $navy; }
+  &:hover {
+    color: $navy;
+  }
 }
 
-img { max-width: 100%; display: block; }
+img {
+  max-width: 100%;
+  display: block;
+}
 
-:focus-visible { @include focus-ring; }
+:focus-visible {
+  @include focus-ring;
+}
 
-::selection { background: $navy; color: $white; }
+::selection {
+  background: $navy;
+  color: $white;
+}
 
 .container {
   width: 100%;
   max-width: $container;
   margin: 0 auto;
   padding: 0 20px;
-  @include up($bp-md) { padding: 0 32px; }
+  @include up($bp-md) {
+    padding: 0 32px;
+  }
 }
 
 .section {
   overflow-x: clip;
   padding: 72px 0;
-  @include up($bp-lg) { padding: 104px 0; }
-  &--ice { background: rgba($ice, 0.72); }
-  &--tight { padding: 56px 0; }
+  @include up($bp-lg) {
+    padding: 104px 0;
+  }
+  &--ice {
+    background: rgba($ice, 0.72);
+  }
+  &--tight {
+    padding: 56px 0;
+  }
 }
 
 .skip-link {
@@ -148,7 +182,10 @@ img { max-width: 100%; display: block; }
   background: $navy;
   color: $white;
   border-radius: $radius-sm;
-  &:focus { top: 12px; color: $white; }
+  &:focus {
+    top: 12px;
+    color: $white;
+  }
 }
 
 // ---------- Section heading ----------
@@ -164,13 +201,15 @@ img { max-width: 100%; display: block; }
   color: $blue;
   margin-bottom: 14px;
   &::before {
-    content: '';
+    content: "";
     width: 28px;
     height: 2px;
     background: currentColor;
     border-radius: 2px;
   }
-  &--light { color: #aabdee; }
+  &--light {
+    color: #aabdee;
+  }
 }
 
 .section-title {
@@ -180,9 +219,15 @@ img { max-width: 100%; display: block; }
     margin-left: auto;
     margin-right: auto;
     text-align: center;
-    .eyebrow { justify-content: center; }
+    .eyebrow {
+      justify-content: center;
+    }
   }
-  p { color: $muted; font-size: 1.05rem; margin: 0; }
+  p {
+    color: $muted;
+    font-size: 1.05rem;
+    margin: 0;
+  }
   &--row {
     max-width: none;
     display: flex;
@@ -190,9 +235,13 @@ img { max-width: 100%; display: block; }
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
-    h2 { margin-bottom: 0; }
+    h2 {
+      margin-bottom: 0;
+    }
   }
-  &__text { max-width: 720px; }
+  &__text {
+    max-width: 720px;
+  }
 }
 
 // Text links: a gradient underline draws in (background-size) and the colour shifts.
@@ -204,12 +253,20 @@ img { max-width: 100%; display: block; }
   color: $navy;
   padding-bottom: 2px;
   background: linear-gradient(90deg, $blue, $blue-400) 0 100% / 0% 2px no-repeat;
-  transition: background-size 0.45s $ease, color 0.3s $ease;
-  svg { transition: color 0.3s $ease, filter 0.3s $ease; }
+  transition:
+    background-size 0.45s $ease,
+    color 0.3s $ease;
+  svg {
+    transition:
+      color 0.3s $ease,
+      filter 0.3s $ease;
+  }
   &:hover {
     background-size: 100% 2px;
     color: $blue;
-    svg { filter: drop-shadow(0 0 5px rgba($blue-400, 0.8)); }
+    svg {
+      filter: drop-shadow(0 0 5px rgba($blue-400, 0.8));
+    }
   }
 }
 
@@ -244,7 +301,9 @@ img { max-width: 100%; display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
