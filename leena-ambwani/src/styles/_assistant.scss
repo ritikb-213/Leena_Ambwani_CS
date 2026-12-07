@@ -1,5 +1,5 @@
-@use 'variables' as *;
-@use 'mixins' as *;
+@use "variables" as *;
+@use "mixins" as *;
 
 // Fixed bottom-sticky assistant. Sits bottom-right on desktop; on phones the
 // launcher shrinks to a round button and the panel becomes a bottom sheet.
@@ -14,7 +14,7 @@
   gap: 14px;
   pointer-events: none;
 
-  >* {
+  > * {
     pointer-events: auto;
   }
 
@@ -28,8 +28,9 @@
     visibility: hidden;
   }
 
-  transition: opacity 0.3s,
-  visibility 0.3s;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
 
   &__launcher-icon {
     width: 42px;
@@ -115,7 +116,7 @@
       box-shadow: 0 0 0 3px rgba(#4ade80, 0.25);
     }
 
-    >div {
+    > div {
       flex: 1;
       min-width: 0;
 
@@ -327,7 +328,6 @@
 }
 
 @keyframes typing {
-
   0%,
   60%,
   100% {
